@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nishad Yagya Mandap | पारंपरिक बांस कला व यज्ञशाला निर्माण</title>
+    <!-- ब्राउज़र टैब (Favicon) में आपका लोगो -->
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy: #223659;
+            --navy-dark: #16243d;
+            --gold: #c9a24b;
+            --gold-light: #e5c675;
+            --off-white: #f7f5f0;
+            --text-dark: #2c2c2c;
+            --whatsapp: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--navy-dark);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-container img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+        }
+
+        .logo-text h1 {
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            line-height: 1.2;
+        }
+
+        .logo-text span {
+            color: #ddd;
+            font-size: 0.75rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold-light);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #a68030);
+            color: var(--navy-dark) !important;
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--whatsapp);
+            color: #fff !important;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(22, 36, 61, 0.85), rgba(34, 54, 89, 0.85)), url('hero-mandap.jpg') center/cover no-repeat;
+            background-color: var(--navy);
+            color: #fff;
+            text-align: center;
+            padding: 90px 5%;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .hero h2 {
+            color: var(--gold-light);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero .tagline {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            border: 1px solid var(--gold);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            background: rgba(201, 162, 75, 0.15);
+            color: var(--gold-light);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: inline-block;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 5px;
+        }
+
+        .bg-navy {
+            background-color: var(--navy);
+            color: #fff;
+        }
+
+        .bg-navy .section-title h2 {
+            color: var(--gold-light);
+        }
+
+        /* Grids */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            background: #e2dfd7;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Process Steps */
+        .step-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .step-card i {
+            font-size: 2rem;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        /* Estimator Form */
+        .estimator-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--navy-dark);
+            padding: 35px;
+            border-radius: 10px;
+            border: 2px solid var(--gold);
+            color: #fff;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid var(--gold);
+            font-family: inherit;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        details {
+            background: #fff;
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+        }
+
+        summary {
+            font-weight: 700;
+            color: var(--navy);
+            cursor: pointer;
+            font-size: 1.05rem;
+        }
+
+        details p {
+            margin-top: 10px;
+            color: #444;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--navy-dark);
+            color: #ddd;
+            padding: 50px 5% 20px;
+            border-top: 3px solid var(--gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            margin-bottom: 10px;
+        }
+
+        footer h4 {
+            color: var(--gold-light);
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(201, 162, 75, 0.3);
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Floating Bar */
+        .mobile-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--navy-dark);
+            border-top: 2px solid var(--gold);
+            padding: 10px;
+            z-index: 999;
+            justify-content: space-around;
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h2 { font-size: 1.8rem; }
+            .mobile-bar { display: flex; }
+            body { padding-bottom: 65px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo-container">
+            <img src="logo.png" alt="Nishad Yagya Mandap Logo">
+            <div class="logo-text">
+                <h1>NISHAD YAGYA MANDAP</h1>
+                <span>Paramparik Bamboo Kala</span>
+            </div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#services">सेवाएं</a></li>
+                <li><a href="#gallery">गैलरी</a></li>
+                <li><a href="#process">सुरक्षा व विधि</a></li>
+                <li><a href="#reviews">अनुभव</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="tel:+919310612477" class="btn-gold"><i class="fas fa-phone"></i> 9310612477</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>NISHAD YAGYA MANDAP</h2>
+        <p class="tagline">परंपरा जो दिखे, मजबूती जो टिके</p>
+        <div class="badges">
+            <span class="badge"><i class="fas fa-award"></i> 10+ वर्षों का अनुभव</span>
+            <span class="badge"><i class="fas fa-globe-asia"></i> All India Service</span>
+            <span class="badge"><i class="fas fa-map-marker-alt"></i> मुज़फ़्फ़रपुर, बिहार</span>
+        </div>
+        <div class="hero-buttons">
+            <a href="tel:+919310612477" class="btn-gold" style="padding: 12px 28px;"><i class="fas fa-phone-alt"></i> अभी कॉल करें: 9310612477</a>
+            <a href="https://wa.me/919625703640?text=नमस्ते,%20मुझे%20यज्ञ%20मंडप%20निर्माण%20के%20बारे%20में%20जानकारी%20चाहिए।" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp बुकिंग</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-title">
+            <h2>हमारी प्रमुख सेवाएं</h2>
+            <p>वैदिक परंपरा एवं आधुनिक सुरक्षा मानकों के साथ निर्माण</p>
+        </div>
+        <div class="grid-4">
+            <div class="card">
+                <i class="fas fa-gopuram"></i>
+                <h3>3 से 11 मंज़िला यज्ञशाला</h3>
+                <p>मजबूत बांस और पारंपरिक कलाकारी से भव्य बहुमंज़िला यज्ञ मंडप का निर्माण।</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-archway"></i>
+                <h3>भव्य स्वागत द्वार</h3>
+                <p>धार्मिक आयोजनों और महायज्ञ के लिए आकर्षक व विशाल पारंपरिक तोरण द्वार।</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-home"></i>
+                <h3>साधु-संतों हेतु कुटिया</h3>
+                <p>संतों एवं अतिथियों के विश्राम के लिए प्राकृतिक व आरामदायक कुटिया निर्माण।</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-praying-hands"></i>
+                <h3>शादी, कथा व पंडाल</h3>
+                <p>भागवत कथा, रामकथा और बड़े धार्मिक समागमों के लिए सुरक्षित पंडाल व्यवस्था।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" style="background: #eeeae0;">
+        <div class="section-title">
+            <h2>हमारे काम की झलकियां (गैलरी)</h2>
+            <p>यहाँ आप अपनी असली तस्वीरें लगा सकते हैं (photo1.jpg, photo2.jpg...)</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="photo1.jpg" alt="यज्ञशाला निर्माण" onerror="this.style.display='none'; this.parentElement.innerHTML='फोटो 1: यज्ञशाला (photo1.jpg)';"></div>
+            <div class="gallery-item"><img src="photo2.jpg" alt="स्वागत द्वार" onerror="this.style.display='none'; this.parentElement.innerHTML='फोटो 2: स्वागत द्वार (photo2.jpg)';"></div>
+            <div class="gallery-item"><img src="photo3.jpg" alt="साधु कुटिया" onerror="this.style.display='none'; this.parentElement.innerHTML='फोटो 3: संत कुटिया (photo3.jpg)';"></div>
+            <div class="gallery-item"><img src="photo4.jpg" alt="बांस संरचना" onerror="this.style.display='none'; this.parentElement.innerHTML='फोटो 4: बांस कलाकारी (photo4.jpg)';"></div>
+        </div>
+    </section>
+
+    <!-- Safety & Process Section -->
+    <section id="process" class="bg-navy">
+        <div class="section-title">
+            <h2>सुरक्षा और काम करने का तरीका</h2>
+            <p>हर आयोजन में मजबूती, समय की पाबंदी और सुरक्षा की पूरी गारंटी</p>
+        </div>
+        <div class="grid-4">
+            <div class="step-card">
+                <i class="fas fa-compass"></i>
+                <h3>1. वास्तु व योजना</h3>
+                <p>जगह की माप और वैदिक वास्तु के अनुसार सही डिज़ाइन तैयार करना।</p>
+            </div>
+            <div class="step-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>2. मजबूत बांस चयन</h3>
+                <p>मौसम और हवा के दबाव को झेलने वाले उच्च गुणवत्ता के पक्के बांस का उपयोग।</p>
+            </div>
+            <div class="step-card">
+                <i class="fas fa-tools"></i>
+                <h3>3. सुरक्षित निर्माण</h3>
+                <p>कुशल और अनुभवी कारीगरों द्वारा मज़बूत बंधाई और सुरक्षा जाँच।</p>
+            </div>
+            <div class="step-card">
+                <i class="fas fa-check-circle"></i>
+                <h3>4. समय पर हैंडओवर</h3>
+                <p>यज्ञ शुरू होने की तिथि से पहले ही पूरा काम संतोषजनक रूप से सौंपना।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="reviews">
+        <div class="section-title">
+            <h2>यजमानों और कमेटियों का भरोसा</h2>
+        </div>
+        <div class="grid-4">
+            <div class="card">
+                <p style="font-style: italic; margin-bottom: 10px;">"11 मंज़िला यज्ञशाला समय से पहले और बेहद मजबूत बनाई गई। सभी भक्तों ने कलाकारी की बहुत तारीफ़ की।"</p>
+                <strong style="color: var(--navy);">— यज्ञ आयोजन समिति, मुज़फ़्फ़रपुर</strong>
+            </div>
+            <div class="card">
+                <p style="font-style: italic; margin-bottom: 10px;">"स्वागत द्वार और संतों की कुटिया बहुत सुंदर थी। टीम का व्यवहार और काम की साफ़-सफ़ाई सराहनीय रही।"</p>
+                <strong style="color: var(--navy);">— धर्म सभा समिति, बिहार</strong>
+            </div>
+            <div class="card">
+                <p style="font-style: italic; margin-bottom: 10px;">"जैसा काम, वैसा दाम—बिल्कुल ईमानदारी से काम करते हैं। हम हर बड़े आयोजन में इन्हीं को बुलाते हैं।"</p>
+                <strong style="color: var(--navy);">— महायज्ञ समिति, उत्तर प्रदेश</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Booking Estimator -->
+    <section id="booking">
+        <div class="estimator-box">
+            <h2 style="text-align: center; color: var(--gold-light); margin-bottom: 10px;">बुकिंग एवं अनुमानित लागत जानें</h2>
+            <p style="text-align: center; margin-bottom: 20px; font-size: 0.9rem;">जानकारी भरें और सीधे WhatsApp पर कोटेशन प्राप्त करें</p>
+            <form onsubmit="sendToWhatsApp(event)">
+                <div class="form-grid">
+                    <select id="storey" class="form-control" required>
+                        <option value="">मंज़िल चुनें (3 से 11)</option>
+                        <option value="3 मंज़िला यज्ञशाला">3 मंज़िला यज्ञशाला</option>
+                        <option value="5 मंज़िला यज्ञशाला">5 मंज़िला यज्ञशाला</option>
+                        <option value="7 मंज़िला यज्ञशाला">7 मंज़िला यज्ञशाला</option>
+                        <option value="9 मंज़िला यज्ञशाला">9 मंज़िला यज्ञशाला</option>
+                        <option value="11 मंज़िला यज्ञशाला">11 मंज़िला यज्ञशाला</option>
+                        <option value="स्वागत द्वार / कुटिया">स्वागत द्वार / कुटिया</option>
+                    </select>
+                    <input type="text" id="city" class="form-control" placeholder="शहर / राज्य का नाम" required>
+                    <input type="date" id="date" class="form-control" required>
+                    <input type="tel" id="phone" class="form-control" placeholder="आपका मोबाइल नंबर" required>
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="btn-whatsapp" style="border: none; cursor: pointer; font-size: 1rem;">
+                        <i class="fab fa-whatsapp"></i> WhatsApp पर रेट जानें
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background: #eeeae0;">
+        <div class="section-title">
+            <h2>अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+        </div>
+        <div class="faq-container">
+            <details>
+                <summary>1. यज्ञशाला निर्माण में कितना समय लगता है?</summary>
+                <p>मंज़िल के अनुसार समय लगता है—आमतौर पर 3 से 5 मंज़िला यज्ञशाला के लिए 15-25 दिन और 7 से 11 मंज़िला के लिए 30-45 दिन पहले बुकिंग करना बेहतर होता है।</p>
+            </details>
+            <details>
+                <summary>2. क्या आप बिहार से बाहर पूरे भारत में सेवा देते हैं?</summary>
+                <p>जी हाँ, हम मुज़फ़्फ़रपुर (बिहार) से हैं और पूरे भारत (उत्तर प्रदेश, झारखंड, मध्य प्रदेश, नेपाल सीमा आदि) में अपनी सेवाएं प्रदान करते हैं।</p>
+            </details>
+            <details>
+                <summary>3. क्या आपका निर्माण बारिश और तेज़ हवा में सुरक्षित रहता है?</summary>
+                <p>बिल्कुल। हम केवल मज़बूत, परिपक्व बांस और पारंपरिक सुरक्षित बंधाई तकनीक का उपयोग करते हैं जिससे ढांचा पूरी तरह सुरक्षित रहता है।</p>
+            </details>
+            <details>
+                <summary>4. बुकिंग और एडवांस पेमेंट की क्या प्रक्रिया है?</summary>
+                <p>जगह और तारीख तय होने के बाद अनुबंध (Agreement) के अनुसार प्रारंभिक एडवांस राशि जमा कर काम शुरू किया जाता है।</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <img src="logo.png" alt="Nishad Yagya Mandap Logo">
+                <h4 style="margin-bottom: 5px;">NISHAD YAGYA MANDAP</h4>
+                <p style="font-size: 0.9rem;">
